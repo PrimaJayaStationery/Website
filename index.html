@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prima Jaya — Toko Alat Tulis &amp; Kebutuhan Kantor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Palet warna hangat bernuansa Indonesia: krem linen, cokelat soga, merah marun, hijau daun, emas antik */
+      --bg-paper: #f7f3eb;
+      --bg-card: #efe8da;
+      --bg-card-hover: #e8dfcd;
+      --ink: #2b211a;
+      --ink-muted: #66584b;
+      --accent-maroon: #8f2d24;
+      --accent-gold: #b8965c;
+      --accent-leaf: #4f6b54;
+      --border: #ddd2be;
+      --radius: 10px;
+      --shadow: 0 6px 24px rgba(43, 33, 26, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Navigasi */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(247, 243, 235, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background-color: var(--accent-maroon);
+      color: #f7f3eb;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--ink-muted);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-maroon);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-maroon);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--ink);
+      max-width: 720px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 580px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-divider {
+      width: 64px;
+      height: 2px;
+      background-color: var(--accent-gold);
+      margin: 0 auto;
+    }
+
+    /* Section Kategori */
+    .categories-section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .category-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      background-color: var(--bg-card-hover);
+      box-shadow: 0 12px 28px rgba(43, 33, 26, 0.1);
+    }
+
+    /* Wadah Foto Kategori */
+    .image-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #e4dac7;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .category-card:hover .image-frame img {
+      transform: scale(1.04);
+    }
+
+    /* Tampilan cadangan jika file gambar belum ada di folder images/ */
+    .image-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      width: 100%;
+      height: 100%;
+    }
+
+    .image-placeholder code {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      background-color: rgba(43, 33, 26, 0.08);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    .image-frame.missing img {
+      display: none;
+    }
+
+    .image-frame.missing .image-placeholder {
+      display: flex;
+    }
+
+    .card-content {
+      padding: 1.35rem 1.4rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .card-index {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--accent-leaf);
+    }
+
+    .card-content h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .card-content p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Tentang & Kontak */
+    .info-section {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .info-block h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      color: var(--ink);
+    }
+
+    .info-block p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* Responsif */
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        gap: 1.25rem;
+      }
+
+      .hero {
+        padding: 3rem 1.25rem 2.5rem;
+      }
+
+      .categories-section {
+        padding: 1.5rem 1.25rem 3.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi -->
+  <header>
+    <div class="nav-container">
+      <a href="#beranda" class="brand">
+        <div class="brand-mark">PJ</div>
+        <div class="brand-text">
+          <span class="brand-name">Prima Jaya</span>
+          <span class="brand-sub">Toko Alat Tulis</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#kategori">Kategori</a></li>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="beranda" class="hero">
+    <span class="hero-eyebrow">Lengkap &bull; Terpercaya &bull; Sejak Dulu</span>
+    <h1>Perlengkapan Tulis &amp; Kantor Pilihan dari Prima Jaya</h1>
+    <p>
+      Temukan 10 kategori produk alat tulis, perlengkapan sekolah, kebutuhan kantor,
+      hingga peralatan seni dan kerajinan yang siap menunjang aktivitas harian Anda.
+    </p>
+    <div class="hero-divider"></div>
+  </section>
+
+  <!-- Daftar 10 Kategori -->
+  <main id="kategori" class="categories-section">
+    <div class="section-header">
+      <h2>Kategori Produk</h2>
+      <p>Jelajahi sepuluh kategori utama yang tersedia di toko kami.</p>
+    </div>
+
+    <!--
+      PANDUAN MENGGANTI FOTO DARI KODE:
+      1. Buat folder bernama "images" di sebelah file index.html ini.
+      2. Masukkan foto Anda dengan nama file sesuai atribut src="images/..." di bawah.
+      3. Anda juga bebas mengubah nama file atau deskripsi kategori langsung di dalam kode.
+    -->
+    <div class="category-grid">
+
+      <!-- 1. Buku Tulis & Catatan -->
+      <article class="category-card">
+        <div class="image-frame">
+          <img
+            src="images/buku-catatan.jpg"
+            alt="Buku Tulis dan Catatan"
+            onerror="this.parentElement.classList.add('missing')"
+          />
+          <div class="image-placeholder">
+            <span>Tambahkan gambar kategori</span>
+            <code>images/buku-catatan.jpg</code>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="card-index">01</span>
+          <h3>Buku Tulis &amp; Catatan</h3>
+          <p>Buku tulis sekolah, notebook polos, bergaris, dan jurnal harian berbagai ukuran.</p>
+        </div>
+      </article>
+
+      <!-- 2. Pulpen & Pena -->
+      <article class="category-card">
+        <div class="image-frame">
+          <img
+            src="images/pulpen-pena.jpg"
+            alt="Pulpen dan Pena"
+            onerror="this.parentElement.classList.add('missing')"
+          />
+          <div class="image-placeholder">
+            <span>Tambahkan gambar kategori</span>
+            <code>images/pulpen-pena.jpg</code>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="card-index">02</span>
+          <h3>Pulpen &amp; Pena</h3>
+          <p>Pulpen gel, ballpoint harian, spidol tanda tangan, serta isi ulang tinta.</p>
+        </div>
+      </article>
+
+      <!-- 3. Pensil & Penghapus -->
+      <article class="category-card">
+        <div class="image-frame">
+          <img
+            src="images/pensil-penghapus.jpg"
+            alt="Pensil dan Penghapus"
+            onerror="this.parentElement.classList.add('missing')"
+          />
+          <div class="image-placeholder">
+            <span>Tambahkan gambar kategori</span>
+            <code>images/pensil-penghapus.jpg</code>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="card-index">03</span>
+          <h3>Pensil &amp; Penghapus</h3>
+          <p>Pensil kayu, pensil mekanik, isi pensil, rautan, dan penghapus bersih.</p>
+        </div>
+      </article>
+
+      <!-- 4. Kertas & Amplop -->
+      <article class="category-card">
+        <div class="image-frame">
+          <img
+            src="images/kertas-amplop.jpg"
+            alt="Kertas dan Amplop"
+            onerror="this.parentElement.classList.add('missing')"
+          />
+          <div class="image-placeholder">
+            <span>Tambahkan gambar kategori</span>
+            <code>images/kertas-amplop.jpg</code>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="card-index">04</span>
+          <h3>Kertas &amp; Amplop</h3>
+          <p>Kertas HVS A4 dan F4, kertas foto, kertas warna, serta amplop surat dan dokumen.</p>
+        </div>
+      </article>
+
+      <!-- 5. Map, Binder & Arsip -->
+      <article class="category-card">
+        <div class="image-frame">
+          <img
+            src="images/map-binder.jpg"
+            alt="Map, Binder dan Arsip"
+            onerror="this.parentElement.classList.add('missing')"
+          />
+          <div class="image-placeholder">
+            <span>Tambahkan gambar kategori</span>
+            <code>images/map-binder.jpg</code>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="card-index">05</span>
+          <h3>Map, Binder &amp; Arsip</h3>
+          <p>Ordner, map kancing, clear holder, binder clip, dan perlengkapan pengarsipan.</p>
+        </div>
+      </article>
+
+      <!-- 6. Sticky Notes & Pembatas -->
+      <article class="category-card">
+        <div class="image-frame">
+          <img
+            src="images/sticky-notes.jpg"
+            alt="Sticky Notes dan Pembatas"
+            onerror="this.parentElement.classList.add('missing')"
+          />
+          <div class="image-placeholder">
+            <span>Tambahkan gambar kategori</span>
+            <code>images/sticky-notes.jpg</code>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="card-index">06</span>
+          <h3>Sticky Notes &amp; Pembatas</h3>
+          <p>Kertas memo tempel, indeks pembatas halaman, dan blok catatan meja.</p>
+        </div>
+      </article>
+
+      <!-- 7. Peralatan Seni & Mewarnai -->
+      <article class="category-card">
+        <div class="image-frame">
+          <img
+            src="images/peralatan-seni.jpg"
+            alt="Peralatan Seni dan Mewarnai"
+            onerror="this.parentElement.classList.add('missing')"
+          />
+          <div class="image-placeholder">
+            <span>Tambahkan gambar kategori</span>
+            <code>images/peralatan-seni.jpg</code>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="card-index">07</span>
+          <h3>Peralatan Seni &amp; Mewarnai</h3>
+          <p>Pensil warna, krayon, cat air, kuas lukis, spidol warna, dan buku gambar.</p>
+        </div>
+      </article>
+
+      <!-- 8. Perlengkapan Meja Kantor -->
+      <article class="category-card">
+        <div class="image-frame">
+          <img
+            src="images/perlengkapan-kantor.jpg"
+            alt="Perlengkapan Meja Kantor"
+            onerror="this.parentElement.classList.add('missing')"
+          />
+          <div class="image-placeholder">
+            <span>Tambahkan gambar kategori</span>
+            <code>images/perlengkapan-kantor.jpg</code>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="card-index">08</span>
+          <h3>Perlengkapan Meja Kantor</h3>
+          <p>Stapler, pembolong kertas, tempat alat tulis, gunting, dan kalkulator meja.</p>
+        </div>
+      </article>
+
+      <!-- 9. Perekat & Lakban -->
+      <article class="category-card">
+        <div class="image-frame">
+          <img
+            src="images/perekat-lakban.jpg"
+            alt="Perekat dan Lakban"
+            onerror="this.parentElement.classList.add('missing')"
+          />
+          <div class="image-placeholder">
+            <span>Tambahkan gambar kategori</span>
+            <code>images/perekat-lakban.jpg</code>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="card-index">09</span>
+          <h3>Perekat &amp; Lakban</h3>
+          <p>Lem kertas, lem tembak, double tape, selotip bening, dan lakban pengemasan.</p>
+        </div>
+      </article>
+
+      <!-- 10. Penggaris & Alat Ukur -->
+      <article class="category-card">
+        <div class="image-frame">
+          <img
+            src="images/penggaris-ukur.jpg"
+            alt="Penggaris dan Alat Ukur"
+            onerror="this.parentElement.classList.add('missing')"
+          />
+          <div class="image-placeholder">
+            <span>Tambahkan gambar kategori</span>
+            <code>images/penggaris-ukur.jpg</code>
+          </div>
+        </div>
+        <div class="card-content">
+          <span class="card-index">10</span>
+          <h3>Penggaris &amp; Alat Ukur</h3>
+          <p>Penggaris plastik dan besi, busur derajat, jangka, serta satu set alat gambar teknik.</p>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Tentang & Kontak -->
+  <section id="tentang" class="info-section">
+    <div class="info-container">
+      <div class="info-block">
+        <h3>Tentang Prima Jaya</h3>
+        <p>
+          Prima Jaya adalah toko alat tulis yang menyediakan kebutuhan sekolah,
+          kuliah, kantor, dan perlengkapan kreatif dengan pilihan produk yang lengkap,
+          kualitas terjaga, dan harga yang bersahabat.
+        </p>
+      </div>
+      <div id="kontak" class="info-block">
+        <h3>Jam Operasional &amp; Kontak</h3>
+        <p>
+          Senin &ndash; Sabtu: 08.00 &ndash; 17.00 WIB<br />
+          Alamat: Ganti dengan alamat toko Prima Jaya<br />
+          WhatsApp / Telepon: Ganti dengan nomor kontak toko
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 Prima Jaya. Seluruh hak cipta dilindungi.
+  </footer>
+
+</body>
+</html>
